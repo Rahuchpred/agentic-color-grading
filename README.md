@@ -12,16 +12,16 @@ Agentic color grading with Claude Code and DaVinci Resolve. An AI agent learns a
 
 ## Ways to use it
 
-- **[Ask Claude](#quickstart).** Install the skill and say "grade my clips in the Gaku style". Claude builds real, editable nodes (not a LUT or a filter) in free DaVinci, adjusts every clip and exports.
+- **[Ask Claude](#quickstart).** Install the skill and say "grade my clips in the Gaku style". Claude applies the finished 10-node grade (real, editable nodes, not a LUT or a filter) in free DaVinci, adjusts every clip and exports.
 - **[Grade a whole shoot at once](resolve/).** One command imports, grades, matches and exports a folder of clips. Two clips took 13 seconds.
-- **[Do it by hand](gaku-look/SKILL.md).** The skill is readable on its own, with every value and where to click in DaVinci.
+- **[Do it by hand](gaku-look/SKILL.md).** Import the grade file into DaVinci's gallery yourself, or rebuild it from the settings in the skill.
 - **[Skip DaVinci](grade-app/).** A small local app applies the same look in code, with sliders and 4K export.
 - **[Copy a different creator](METHODOLOGY.md).** How the look was learned from a YouTube tutorial and tuned against Instagram reels, so you can do the same with anyone.
 
 ## Quickstart
 
 > [!WARNING]
-> **The LUT is not included.** Node 07 uses the Daylight LUT from Gaku Lange's LUT pack, which I bought from his own store. It's a paid product, so I can't share it. If you want the full look in DaVinci, buy the pack from Gaku. Without it, Claude leaves node 07 empty, and your result will look noticeably different from the images above.
+> **The LUT is not included.** Node 07 uses the Daylight LUT from Gaku Lange's LUT pack, which I bought from his own store. It's a paid product, so I can't share it. If you want the full look in DaVinci, buy the pack from Gaku. Without it, node 07 does nothing, and your result will look noticeably different from the images above.
 >
 > The [code version](grade-app/) is different: it was measured from my finished DaVinci grade, so it reproduces the full look without the LUT file.
 
@@ -43,7 +43,9 @@ Open your clips in DaVinci, then tell Claude:
 Grade my clips in the Gaku style.
 ```
 
-Claude builds the 10 nodes once with computer use, copies them to every clip, adjusts each one and exports ProRes 422 HQ masters.
+The skill ships the grade as two DaVinci grade files, one for land and one for water. Claude applies the right one to each clip, adjusts each clip and exports ProRes 422 HQ masters.
+
+Tested in a brand new project on five clips: the grade files reproduce my original renders within 2/255. Clips they weren't made from land within 8 to 13/255 before per-clip adjustment.
 
 If you'd rather not give Claude your screen, follow [`gaku-look/SKILL.md`](gaku-look/SKILL.md) yourself, or use the [grade app](grade-app/).
 
@@ -61,7 +63,7 @@ The same grade in DaVinci and fully in code:
 
 | | |
 |---|---|
-| [`gaku-look/`](gaku-look/) | The Claude skill: exact settings, clicks, per-clip rules and export |
+| [`gaku-look/`](gaku-look/) | The Claude skill: the grade files, every setting, per-clip rules and export |
 | [`METHODOLOGY.md`](METHODOLOGY.md) | How to copy any creator's look, and how this one was built |
 | [`resolve/`](resolve/) | Fast mode: lets Claude control DaVinci directly and grade a folder in one command |
 | [`grade-app/`](grade-app/) | The same look in code, with a local app |
