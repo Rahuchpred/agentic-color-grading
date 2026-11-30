@@ -1,6 +1,6 @@
-# Color Grading with Claude
+# Agentic Color Grading
 
-Copy a creator's color grade with Claude. Comes with Gaku Lange's cinematic iPhone look, built as real nodes in free DaVinci Resolve and rebuilt fully in code.
+Agentic color grading with Claude Code and DaVinci Resolve. An AI agent learns a creator's color grade from a YouTube tutorial and rebuilds it as real nodes on your footage. Comes with Gaku Lange's cinematic iPhone look, plus a version that runs fully in code.
 
 <p align="center">
   <img src="assets/c010.gif" alt="iPhone Apple Log footage on the left, the graded version on the right" width="720">
@@ -33,8 +33,8 @@ You need DaVinci Resolve (free is fine), [Claude Code](https://claude.com/claude
 Install the skill:
 
 ```bash
-git clone https://github.com/Rahuchpred/color-grading-pipeline.git
-cp -R color-grading-pipeline/gaku-look ~/.claude/skills/
+git clone https://github.com/Rahuchpred/agentic-color-grading.git
+cp -R agentic-color-grading/gaku-look ~/.claude/skills/
 ```
 
 Open your clips in DaVinci, then tell Claude:
