@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""rz: run Lua inside the live DaVinci Resolve through Claude_Bridge.
+  rz file.lua         run a job file
+  rz -e 'log(1+1)'    run inline code (r, log, BASE, S are predefined)
+  rz --ping | --start | --stop   (jobs start the bridge by themselves when it is down)
+"""
+import sys, os, time, uuid, fcntl
+B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bridge")
+for _d in ("in", "out"): os.makedirs(os.path.join(B, _d), exist_ok=True)
+def alive():
+    try: return time.time() - os.path.getmtime(os.path.join(B, "alive")) < 5
+    except OSError: return False
+def start():
+    """Start the bridge by pressing Resolve's own menu item from the shell (Resolve must be open with a project)."""
+    import subprocess
+    subprocess.run(["osascript", "-e", 'tell application "System Events" to tell process "Resolve" to click menu item "Claude_Bridge" of menu 1 of menu item "Scripts" of menu 1 of menu bar item "Workspace" of menu bar 1'], capture_output=True)
+    for _ in range(60):
+        if alive(): return True
+        time.sleep(0.1)
+    return False
+def run(code, timeout=3600):
+    if not alive() and not start():
+        sys.exit("bridge is not running: open a project in Resolve, then choose Workspace > Scripts > Claude_Bridge")
+    jid = uuid.uuid4().hex[:10]
+    lock = open(os.path.join(B, "lock"), "w"); fcntl.flock(lock, fcntl.LOCK_EX)
+    job = os.path.join(B, "in", "job.lua"); out = os.path.join(B, "out", jid + ".txt")
+    with open(job + ".tmp", "w") as f: f.write("-- id:%s\nlocal r, log, BASE, S = ...\n%s\n" % (jid, code))
+    os.rename(job + ".tmp", job)
+    t0 = time.time()
+    while not os.path.exists(out):
+        if time.time() - t0 > timeout: sys.exit("timeout")
+        time.sleep(0.02)
+    txt = open(out).read(); os.remove(out)
+    return txt
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if not a: sys.exit(__doc__)
+    if a[0] == "--ping": print("up" if alive() else "down"); sys.exit(0 if alive() else 1)
+    if a[0] == "--start": print("up" if (alive() or start()) else "down"); sys.exit(0)
+    code = "-- BRIDGE_STOP" if a[0] == "--stop" else a[1] if a[0] == "-e" else open(a[0]).read()
+    t = time.time(); sys.stdout.write(run(code)); sys.stderr.write("[%.2fs]\n" % (time.time() - t))
