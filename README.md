@@ -65,6 +65,7 @@ The same grade in DaVinci and fully in code:
 |---|---|
 | [`gaku-look/`](gaku-look/) | The Claude skill: the grade files, every setting, per-clip rules and export |
 | [`METHODOLOGY.md`](METHODOLOGY.md) | How to copy any creator's look, and how this one was built |
+| [`CAVEATS.md`](CAVEATS.md) | What the skill can and can't do, and what was tested |
 | [`resolve/`](resolve/) | Fast mode: lets Claude control DaVinci directly and grade a folder in one command |
 | [`grade-app/`](grade-app/) | The same look in code, with a local app |
 | [`tools/`](tools/) | `measure_still.py`, for measuring brightness, contrast and color in a still |
