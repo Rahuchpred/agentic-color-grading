@@ -28,7 +28,7 @@ Agentic color grading with Claude Code and DaVinci Resolve. An AI agent learns a
 You need DaVinci Resolve (free is fine), [Claude Code](https://claude.com/claude-code) and footage shot in log.
 
 > [!NOTE]
-> **Built on iPhone Apple Log.** Other cameras work too. Claude checks your footage first and sets the color space transform for your camera (Sony, Canon, DJI and others), then treats the iPhone numbers as a starting point. Footage that isn't log (normal video, HDR) gets a weaker result. For a grade fully tuned to your camera, bring a tutorial made for it and follow the [methodology](METHODOLOGY.md).
+> **Built for iPhone Apple Log.** The color space transform in the grade is set for iPhone footage only. For another camera (Sony, Canon, DJI and others), Claude checks your footage first, changes the transform to your camera, and treats the iPhone numbers as a starting point. That path is untested. Footage that isn't log (normal video, HDR) gets a weaker result. For a grade fully tuned to your camera, bring a tutorial made for it and follow the [methodology](METHODOLOGY.md).
 
 Install the skill:
 
@@ -45,7 +45,7 @@ Grade my clips in the Gaku style.
 
 The skill ships the grade as two DaVinci grade files, one for land and one for water. Claude applies the right one to each clip, adjusts each clip and exports ProRes 422 HQ masters.
 
-Tested in a brand new project on five clips: the grade files reproduce my original renders within 2/255. Clips they weren't made from land within 8 to 13/255 before per-clip adjustment.
+Tested in a brand new project on five clips: the grade files reproduce my original renders within 2/255. Clips they weren't made from land within 8 to 13/255 before per-clip adjustment. Importing the file by hand through the gallery works too. Without the Daylight LUT, the result is about 16/255 off.
 
 If you'd rather not give Claude your screen, follow [`gaku-look/SKILL.md`](gaku-look/SKILL.md) yourself, or use the [grade app](grade-app/).
 

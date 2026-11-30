@@ -122,7 +122,10 @@ Setup:
 1. Copy `resolve/` to `~/claude-grade/`.
 2. Copy `Claude_Bridge.lua` to `~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility/`.
 3. Give your terminal Accessibility permission so `rz` can press the menu item.
-4. Run `~/claude-grade/fastgrade.py <folder> --name "Shoot" --ref <name of the clip that has the look>` with the project open.
+4. Install `numpy` and `Pillow` for the Python you run it with.
+5. Run `~/claude-grade/fastgrade.py <folder> --name "Shoot" --ref <name of the clip that has the look>` with the project open.
+
+Tested from a clean install of this repo: two clips, import to finished files, in 18 seconds.
 
 ## 5. Do it without DaVinci
 
